@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTypewriter();
   initCanvas();
   initCertificationsCarousel();
+  initCertificationDropdowns();
   initScrollReveal();
   initContact();
   initBackToTop();
@@ -54,7 +55,7 @@ function initCursor() {
   animateFollower();
 
   // Hover effect on interactive elements
-  const hoverEls = document.querySelectorAll('a, button, .skill-item, .contact-link');
+  const hoverEls = document.querySelectorAll('a, button, .skill-item, .contact-link, .cert-card--expandable');
   hoverEls.forEach(el => {
     el.addEventListener('mouseenter', () => {
       cursor.classList.add('hovering');
@@ -359,4 +360,31 @@ function initCertificationsCarousel() {
 
   prev.addEventListener('click', () => grid.scrollBy({ left: -step(), behavior: 'smooth' }));
   next.addEventListener('click', () => grid.scrollBy({ left: step(), behavior: 'smooth' }));
+}
+
+/* ══════════════════════════════════════
+   CERTIFICATIONS — Dropdowns (cursos agrupados)
+══════════════════════════════════════ */
+function initCertificationDropdowns() {
+  const cards = document.querySelectorAll('.cert-card--expandable');
+  if (!cards.length) return;
+
+  const toggle = (card) => {
+    const isOpen = card.classList.toggle('is-open');
+    card.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      toggle(card);
+    });
+
+    card.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('a')) return;
+      e.preventDefault();
+      toggle(card);
+    });
+  });
 }

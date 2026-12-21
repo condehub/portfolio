@@ -14,6 +14,7 @@ instituição:
 | Arquivo | Curso |
 |---|---|
 | `cybersecurity-cisco.pdf` | Fundamentos de Cibersegurança — Cisco |
+| `claude-code-101-anthropic.pdf` | Claude Code 101 — Anthropic |
 | `claude-code-in-action-anthropic.pdf` | Claude Code in Action — Anthropic |
 | `logica-de-programacao-ensinadev.pdf` | Lógica de Programação — Ensina Dev |
 
