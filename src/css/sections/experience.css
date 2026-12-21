@@ -144,8 +144,100 @@
   margin-top: var(--space-4);
 }
 
+/* Past period modifier (no live pulse) */
+.timeline-period--past {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.timeline-period--past::before {
+  display: none;
+}
+
+/* Grouped company card (LinkedIn-style progression) */
+.timeline-company-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-company-tenure {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+
+.timeline-roles {
+  position: relative;
+  padding-left: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.timeline-roles::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--secondary), var(--border));
+  border-radius: var(--radius-full);
+}
+
+.timeline-role-item {
+  position: relative;
+}
+
+.timeline-role-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-6));
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border-hover);
+  z-index: 1;
+}
+
+.timeline-role-item--current::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25), var(--shadow-glow);
+}
+
+.timeline-role-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.timeline-role-header .timeline-role {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.timeline-role-item--current .timeline-role {
+  font-weight: 700;
+  color: var(--text);
+}
+
 @media (max-width: 600px) {
   .experience__timeline { padding-left: var(--space-8); }
   .timeline-card { padding: var(--space-5) var(--space-5); }
   .timeline-meta { flex-direction: column; }
+  .timeline-roles { padding-left: var(--space-5); }
+  .timeline-role-item::before { left: calc(-1 * var(--space-5)); }
+  .timeline-role-header { flex-direction: column; align-items: flex-start; }
 }

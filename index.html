@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="João Victor Conde — Desenvolvedor Full Stack especializado em React, TypeScript, Node.js e Java. Estagiário na Pigz · Orange Labs com foco em Full Stack, Gestão de Projetos e Cibersegurança." />
+  <meta name="description" content="João Victor Conde — Desenvolvedor Full Stack especializado em React, TypeScript, Node.js e Java. Desenvolvedor Fullstack na Pigz · Orange Labs com foco em Full Stack, Gestão de Projetos e Cibersegurança." />
   <meta name="author" content="João Victor Conde" />
   <meta property="og:title" content="João Victor Conde — Desenvolvedor Full Stack" />
   <meta property="og:description" content="Portfolio de João Victor Conde, desenvolvedor Full Stack com foco em React, TypeScript, Node.js e Cibersegurança." />
@@ -31,7 +31,6 @@
   <link rel="stylesheet" href="src/css/sections/nav.css" />
   <link rel="stylesheet" href="src/css/sections/hero.css" />
   <link rel="stylesheet" href="src/css/sections/about.css" />
-  <link rel="stylesheet" href="src/css/sections/projects.css" />
   <link rel="stylesheet" href="src/css/sections/skills.css" />
   <link rel="stylesheet" href="src/css/sections/experience.css" />
   <link rel="stylesheet" href="src/css/sections/certifications.css" />
@@ -67,7 +66,6 @@
 
         <ul class="navbar__links" role="list">
           <li><a href="#about"           class="nav-link" data-section="about">Sobre</a></li>
-          <li><a href="#projects"        class="nav-link" data-section="projects">Projetos</a></li>
           <li><a href="#experience"      class="nav-link" data-section="experience">Experiência</a></li>
           <li><a href="#certifications"  class="nav-link" data-section="certifications">Certificações</a></li>
           <li><a href="#education"       class="nav-link" data-section="education">Formação</a></li>
@@ -88,7 +86,6 @@
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <ul class="mobile-menu__links" role="list">
       <li><a href="#about"          class="mobile-nav-link">Sobre</a></li>
-      <li><a href="#projects"       class="mobile-nav-link">Projetos</a></li>
       <li><a href="#experience"     class="mobile-nav-link">Experiência</a></li>
       <li><a href="#certifications" class="mobile-nav-link">Certificações</a></li>
       <li><a href="#education"      class="mobile-nav-link">Formação</a></li>
@@ -129,7 +126,7 @@
             </p>
 
             <div class="hero__ctas reveal-up">
-              <a href="#projects" class="btn btn-primary" id="hero-cta-projects">Ver Projetos</a>
+              <a href="#experience" class="btn btn-primary" id="hero-cta-experience">Ver Experiência</a>
               <a href="#contact"  class="btn btn-outline" id="hero-cta-contact">Fale Comigo</a>
             </div>
           </div>
@@ -189,7 +186,7 @@
         <div class="about__inner">
           <div class="about__text reveal-left">
             <p class="about__paragraph">
-              Sou <strong>João Victor Conde</strong>, estagiário de tecnologia na
+              Sou <strong>João Victor Conde</strong>, Desenvolvedor Fullstack na
               <strong>Pigz · Orange Labs</strong>, apaixonado por construir experiências
               digitais que fazem diferença. Meu foco está no desenvolvimento
               <strong>Full Stack</strong> — do design da interface até a arquitetura
@@ -228,35 +225,10 @@
               <img class="stat-icon" src="src/assets/icons/companies/pigz-logo.png" alt="Pigz" />
               <div>
                 <p class="stat-company">Pigz · Orange Labs</p>
-                <p class="stat-role">Estagiário de Tecnologia</p>
+                <p class="stat-role">Desenvolvedor Fullstack</p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         PROJECTS
-    ══════════════════════════════════════ -->
-    <section id="projects" class="section projects" aria-label="Projetos">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-tag">// projetos</span>
-          <h2 class="section-title">O que construí</h2>
-          <p class="section-subtitle">Projetos que resolvem problemas reais — código aberto, demos ao vivo.</p>
-        </div>
-
-        <div class="projects__filters reveal-up" id="projects-filters" role="group" aria-label="Filtrar projetos">
-          <button class="filter-btn active" data-filter="all"      id="filter-all">Todos</button>
-          <button class="filter-btn"        data-filter="frontend"  id="filter-fe">Frontend</button>
-          <button class="filter-btn"        data-filter="backend"   id="filter-be">Backend</button>
-          <button class="filter-btn"        data-filter="fullstack" id="filter-fs">Full Stack</button>
-          <button class="filter-btn"        data-filter="security"  id="filter-sec">Segurança</button>
-        </div>
-
-        <div class="projects__grid" id="projects-grid" role="list">
-          <!-- Rendered by JS from projects-data.js -->
         </div>
       </div>
     </section>
@@ -275,29 +247,57 @@
         <div class="experience__timeline">
 
           <div class="timeline-entry reveal-left">
-            <div class="timeline-card">
-              <div class="timeline-meta">
-                <div class="timeline-meta__company">
-                  <img class="timeline-company-logo" src="src/assets/icons/companies/pigz-logo.png" alt="Pigz" />
-                  <div>
-                    <p class="timeline-company">Pigz · <span>Orange Labs</span></p>
-                    <p class="timeline-role">Estagiário de Tecnologia</p>
+            <div class="timeline-card timeline-card--grouped">
+              <div class="timeline-company-header">
+                <img class="timeline-company-logo" src="src/assets/icons/companies/pigz-logo.png" alt="Pigz" />
+                <div>
+                  <p class="timeline-company">Pigz · <span>Orange Labs</span></p>
+                  <p class="timeline-company-tenure">Abril/2026 — Presente</p>
+                </div>
+              </div>
+
+              <div class="timeline-roles">
+                <div class="timeline-role-item timeline-role-item--current">
+                  <div class="timeline-role-header">
+                    <p class="timeline-role">Desenvolvedor Fullstack</p>
+                    <span class="timeline-period timeline-period--current">Novembro/2026 — Presente</span>
+                  </div>
+                  <p class="timeline-desc">
+                    Efetivado como Desenvolvedor Fullstack após o período de estágio. Atuação no
+                    desenvolvimento e evolução de aplicações web com PHP e React.js, arquitetura
+                    serverless em Cloud AWS (Lambda), assincronismo e processamento de filas,
+                    evolução de Design System e fluxos acelerados com Claude Code.
+                  </p>
+                  <div class="timeline-tags">
+                    <span class="badge">PHP</span>
+                    <span class="badge">Cloud AWS</span>
+                    <span class="badge">Lambda</span>
+                    <span class="badge">React.js</span>
+                    <span class="badge">Claude Code</span>
+                    <span class="badge">Design System</span>
+                    <span class="badge">Assincronismo e Processamento de Filas</span>
                   </div>
                 </div>
-                <span class="timeline-period">Abril/2026 — Presente</span>
-              </div>
-              <p class="timeline-desc">
-                Desenvolvimento de soluções Full Stack para o ecossistema interno da empresa.
-                Atuação em features de backend (Node.js, Java), interfaces React/TypeScript e
-                integrações com APIs externas. Envolvimento com gerenciamento de incidentes e
-                boas práticas de segurança em aplicações web.
-              </p>
-              <div class="timeline-tags">
-                <span class="badge">React</span>
-                <span class="badge">TypeScript</span>
-                <span class="badge">Node.js</span>
-                <span class="badge">Java</span>
-                <span class="badge">PostgreSQL</span>
+
+                <div class="timeline-role-item">
+                  <div class="timeline-role-header">
+                    <p class="timeline-role">Estagiário de Tecnologia</p>
+                    <span class="timeline-period timeline-period--past">Abril/2026 — Outubro/2026</span>
+                  </div>
+                  <p class="timeline-desc">
+                    Desenvolvimento de soluções Full Stack para o ecossistema interno da empresa.
+                    Atuação em features de backend (Node.js, Java), interfaces React/TypeScript e
+                    integrações com APIs externas. Envolvimento com gerenciamento de incidentes e
+                    boas práticas de segurança em aplicações web.
+                  </p>
+                  <div class="timeline-tags">
+                    <span class="badge">React</span>
+                    <span class="badge">TypeScript</span>
+                    <span class="badge">Node.js</span>
+                    <span class="badge">Java</span>
+                    <span class="badge">PostgreSQL</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -684,7 +684,6 @@
 
   <!-- JS -->
   <script src="src/js/env.js"></script>
-  <script src="src/js/projects-data.js"></script>
   <script src="src/js/main.js"></script>
   <script>
     // Footer year
