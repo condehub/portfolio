@@ -2,7 +2,7 @@
    ABOUT SECTION
    ============================================ */
 
-.about { background: var(--bg-alt); }
+.about { background: var(--bg); }
 
 .about__inner {
   display: grid;
@@ -36,15 +36,22 @@
   margin-top: var(--space-2);
 }
 
+.about__cv-feedback {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  min-height: 1.4em;
+  margin-top: calc(-1 * var(--space-2));
+}
+
 /* Stats column */
 .about__stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-4);
 }
 
 .stat-card {
-  padding: var(--space-6);
+  padding: var(--space-5) var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -62,10 +69,11 @@
 .stat-suit-card {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
   object-fit: cover;
   margin: 0 auto var(--space-3);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   display: block;
 }
 
@@ -125,7 +133,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .about__stats {
     grid-template-columns: 1fr;
   }

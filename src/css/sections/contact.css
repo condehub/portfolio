@@ -2,7 +2,7 @@
    CONTACT SECTION
    ============================================ */
 
-.contact { background: var(--bg-alt); }
+.contact { background: var(--bg); }
 
 .contact__inner {
   display: grid;
@@ -29,9 +29,10 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
+  border: 1px solid var(--border-strong);
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   display: block;
 }
 

@@ -2,14 +2,14 @@
    EDUCATION SECTION
    ============================================ */
 
-.education { background: var(--bg-alt); }
+.education { background: var(--bg); }
 
 .education__grid {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 860px;
+  margin: 0;
 }
 
 /* Card */
@@ -105,7 +105,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  animation: glowPulse 2s ease-in-out infinite;
+  animation: glowPulseBlue 2s ease-in-out infinite;
 }
 
 .edu-card__status--done {

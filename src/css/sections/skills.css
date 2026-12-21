@@ -2,7 +2,7 @@
    SKILLS SECTION
    ============================================ */
 
-.skills { background: var(--bg-alt); }
+.skills { background: var(--bg); }
 
 .skills__categories {
   display: flex;

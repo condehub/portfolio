@@ -16,6 +16,10 @@
   padding: var(--section-py) 0;
 }
 
+.section + .section {
+  border-top: 1px solid var(--border-subtle);
+}
+
 .section--alt {
   background-color: var(--bg-alt);
 }
@@ -23,13 +27,13 @@
 /* ── Section Header ── */
 .section-header {
   margin-bottom: var(--space-16);
-  text-align: center;
+  text-align: left;
 }
 
 .section-tag {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -55,8 +59,8 @@
 .section-subtitle {
   font-size: var(--text-lg);
   color: var(--muted);
-  max-width: 520px;
-  margin: 0 auto;
+  max-width: 600px;
+  margin: 0;
 }
 
 /* ── Grid utilities ── */

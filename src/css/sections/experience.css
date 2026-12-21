@@ -6,8 +6,8 @@
 
 /* Timeline container */
 .experience__timeline {
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 860px;
+  margin: 0;
   position: relative;
   padding-left: var(--space-10);
 }

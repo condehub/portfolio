@@ -3,26 +3,101 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initPreloader();
   initNav();
-  initTypewriter();
-  initCanvas();
+  initCvDownload();
   initCertificationsCarousel();
   initCertificationDropdowns();
-  initScrollReveal();
   initContact();
   initBackToTop();
+
+  initPreloader(() => {
+    initCanvas();
+    initTypewriter();
+    initScrollReveal();
+  });
 });
 
 /* ══════════════════════════════════════════
    PRELOADER
 ══════════════════════════════════════════ */
-function initPreloader() {
+function initPreloader(onFinish) {
   const preloader = document.getElementById('preloader');
-  if (!preloader) return;
-  window.addEventListener('load', () => {
-    setTimeout(() => preloader.classList.add('hidden'), 1350);
+  const notifyDone = () => {
+    if (typeof onFinish === 'function') onFinish();
+  };
+
+  if (!preloader) {
+    notifyDone();
+    return;
+  }
+
+  const CARDS_TIMEOUT_MS = 1200;
+  const MAX_WAIT_MS = 3200;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MIN_ANIM_MS = reduceMotion ? 200 : 1200;
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const decodeImage = (img) => {
+    const safeDecode = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+
+    if (img.complete && img.naturalWidth > 0) {
+      return safeDecode();
+    }
+
+    return new Promise((resolve) => {
+      const done = () => safeDecode().then(resolve);
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    });
+  };
+
+  const cards = Array.from(preloader.querySelectorAll('.preloader__card'));
+  const cardsReady = Promise.race([
+    Promise.all(cards.map(decodeImage)),
+    wait(CARDS_TIMEOUT_MS),
+  ]);
+
+  const pageReady = document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+
+  const maxTimeout = wait(MAX_WAIT_MS);
+
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+
+    preloader.classList.add('is-ready');
+    preloader.classList.add('hidden');
+    notifyDone();
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      preloader.classList.add('is-done');
+    };
+
+    preloader.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'opacity') cleanup();
+    });
+
+    setTimeout(cleanup, reduceMotion ? 50 : 600);
+  };
+
+  const startAnimAndWait = cardsReady.then(() => {
+    if (finished) return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        preloader.classList.add('is-ready');
+      });
+    });
+    return Promise.all([wait(MIN_ANIM_MS), pageReady]);
   });
+
+  Promise.race([startAnimAndWait, maxTimeout]).then(finish);
 }
 
 /* ══════════════════════════════════════════
@@ -136,8 +211,8 @@ function initTypewriter() {
     setTimeout(type, isDeleting ? DELETING_SPEED : TYPING_SPEED);
   }
 
-  // Start after preloader
-  setTimeout(type, 1550);
+  // Start shortly after preloader begins fading out
+  setTimeout(type, 250);
 }
 
 /* ══════════════════════════════════════════
@@ -233,6 +308,71 @@ function initScrollReveal() {
 }
 
 /* ══════════════════════════════════════════
+   CV DOWNLOAD (rate limit server-side: 2/24h por IP)
+══════════════════════════════════════════ */
+function initCvDownload() {
+  const link     = document.getElementById('download-cv');
+  const feedback = document.getElementById('cv-feedback');
+  if (!link) return;
+
+  let isDownloading = false;
+  const originalLabel = link.textContent;
+
+  link.addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (isDownloading) return;
+
+    isDownloading = true;
+    link.setAttribute('aria-busy', 'true');
+    link.style.pointerEvents = 'none';
+    link.textContent = 'Preparando CV...';
+
+    try {
+      const res = await fetch('/api/cv', { cache: 'no-store' });
+
+      if (res.status === 429) {
+        const data = await res.json().catch(() => null);
+        setFeedback(
+          feedback,
+          data?.message || 'Limite diário de downloads do CV atingido (2 a cada 24h). Tente novamente mais tarde.',
+          'warn'
+        );
+        return;
+      }
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setFeedback(
+          feedback,
+          data?.message || 'Não foi possível baixar o CV no momento. Tente novamente.',
+          'error'
+        );
+        return;
+      }
+
+      const blob = await res.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const tempLink = document.createElement('a');
+      tempLink.href = objectUrl;
+      tempLink.download = 'CV-Joao-Victor-Conde.pdf';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      tempLink.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+      setFeedback(feedback, '✓ Download do CV iniciado!', 'success');
+    } catch {
+      setFeedback(feedback, '✗ Erro de conexão ao baixar o CV. Tente novamente.', 'error');
+    } finally {
+      isDownloading = false;
+      link.removeAttribute('aria-busy');
+      link.style.pointerEvents = '';
+      link.textContent = originalLabel;
+    }
+  });
+}
+
+/* ══════════════════════════════════════════
    CONTACT FORM
 ══════════════════════════════════════════ */
 function initContact() {
@@ -256,24 +396,32 @@ function initContact() {
     btn.disabled = true;
     btn.textContent = 'Enviando...';
 
-    fetch('https://api.web3forms.com/submit', {
+    fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: window.__ENV.WEB3FORMS_KEY,
-        name,
-        email,
-        message,
-        from_name: 'Portfolio — Contato',
-      }),
+      body: JSON.stringify({ name, email, message }),
     })
       .then(async (res) => {
-        const data = await res.json();
-        if (data.success) {
+        const data = await res.json().catch(() => null);
+
+        if (res.status === 429) {
+          setFeedback(
+            feedback,
+            data?.message || 'Limite diário de mensagens atingido (2 a cada 24h). Tente novamente mais tarde.',
+            'warn'
+          );
+          return;
+        }
+
+        if (res.ok && data?.success) {
           form.reset();
           setFeedback(feedback, '✓ Mensagem enviada! Retorno em breve.', 'success');
         } else {
-          setFeedback(feedback, '✗ Erro ao enviar. Tente novamente.', 'error');
+          setFeedback(
+            feedback,
+            data?.message || '✗ Erro ao enviar. Tente novamente.',
+            res.status === 400 ? 'warn' : 'error'
+          );
         }
       })
       .catch(() => {
