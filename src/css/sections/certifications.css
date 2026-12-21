@@ -52,54 +52,60 @@
   transform: translateZ(0);
 }
 
+/*
+  Logo container variants by asset type (prevents white corner halos and
+  double border-radius conflicts):
+  - --logo:   full-bleed square artwork with its own background (Alura, Anthropic, Ensina Dev).
+              Transparent container eliminates white subpixel bleed at rounded corners.
+  - --shaped: artwork that already has native rounded corners & alpha transparency (Cisco).
+              No extra container clipping or rectangular box-shadow.
+  - --plate:  transparent line-art or symbol marks needing contrast (Google, Escola da Nuvem).
+              Uses uniform padding instead of per-file scale() hacks.
+*/
 .cert-card__icon--logo {
   padding: 0;
   overflow: hidden;
-  background: #ffffff;
+  background: transparent;
+  box-shadow: none;
 }
 
-/*
-  Logo sizing/centering strategy:
-  - Each <img> fills the 48×48 box.
-  - `object-fit` controls crop vs. fit.
-  - `object-position` centers the actual artwork inside the image
-    (raster logos often have asymmetric whitespace, which made them
-    look shifted right). `object-position` is independent of the card's
-    transform/transition, so the reveal animation can no longer drift
-    the logos after the transition settles.
-  - We do NOT use `transform: translateX()` on the logos anymore: the
-    parent `.cert-card` has `transition: all`, and animating the card's
-    own transform (reveal-scale / hover) interacted visually with child
-    transforms, producing the "shifts seconds after render" effect.
-*/
 .cert-card__icon--logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  display: block;
+}
+
+.cert-card__icon--shaped {
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cert-card__icon--shaped img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  display: block;
 }
 
-/* Logos with too much internal whitespace → cover to fill the box.
-   object-position: center lets the image's geometric center sit in the
-   box center. The old "shifted right" on Alura/Ensina Dev was
-   the transform/reveal interaction (now removed), not the image content. */
-.cert-card__icon--logo img[src*="alura.jpg"],
-.cert-card__icon--logo img[src*="cisco-networking-academy-seeklogo.png"],
-.cert-card__icon--logo img[src*="ensinadev.svg"] {
-  object-fit: cover;
-  object-position: center;
+.cert-card__icon--plate {
+  padding: 7px;
+  overflow: hidden;
+  background: #ffffff;
 }
 
-/* Escola da Nuvem is line-art → contain keeps the whole cloud visible. */
-.cert-card__icon--logo img[src*="escoladanuvem.svg"] {
+.cert-card__icon--plate img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center;
-}
-
-/* Google SVG is dense — scale it down so it sits comfortably in the box. */
-.cert-card__icon--logo img[src*="google.svg"] {
-  object-fit: contain;
-  transform: scale(0.75);
+  display: block;
 }
 
 .cert-card__body {

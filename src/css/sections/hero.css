@@ -182,10 +182,6 @@
   animation: floatSlow 5s ease-in-out infinite 2.5s;
 }
 
-.float-card-icon {
-  font-size: var(--text-2xl);
-}
-
 .float-card-label {
   font-size: var(--text-sm);
   font-weight: 600;

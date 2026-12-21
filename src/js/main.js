@@ -140,7 +140,7 @@ function initTypewriter() {
   const roles = [
     'Full Stack Developer',
     'Gestão de Projetos',
-    'Cibersegurança',
+    'Solutions Architect Aspirant',
     'React & TypeScript',
     'Node.js & Java',
   ];
