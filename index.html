@@ -9,18 +9,18 @@
   <meta property="og:description" content="Portfolio de João Victor Conde, desenvolvedor Full Stack com foco em React, TypeScript, Node.js e Cibersegurança." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0a0f1e" />
+  <meta name="theme-color" content="#0A1024" />
   <title>João Victor Conde — Desenvolvedor Full Stack</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="src/assets/icons/favicon/favicon.png" />
-  <link rel="apple-touch-icon" href="src/assets/icons/favicon/favicon.png" />
+  <link rel="apple-touch-icon" href="src/assets/icons/favicon/apple-touch-icon.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
   <link rel="stylesheet" href="src/css/reset.css" />
@@ -40,14 +40,16 @@
 </head>
 <body>
 
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
-
   <!-- Preloader -->
   <div class="preloader" id="preloader" role="status" aria-label="Carregando...">
     <div class="preloader__content">
-      <div class="preloader__logo">JVC</div>
+      <div class="preloader__cards" aria-hidden="true">
+        <img class="preloader__card preloader__card--1" src="src/assets/icons/suits/cards/ace-spades.png" alt="" width="76" height="76" loading="eager" />
+        <img class="preloader__card preloader__card--2" src="src/assets/icons/suits/cards/ace-hearts.png" alt="" width="76" height="76" loading="eager" />
+        <img class="preloader__card preloader__card--3" src="src/assets/icons/suits/cards/ace-clubs.png" alt="" width="76" height="76" loading="eager" />
+        <img class="preloader__card preloader__card--4" src="src/assets/icons/suits/cards/ace-diamonds.png" alt="" width="76" height="76" loading="eager" />
+      </div>
+      <div class="preloader__logo">Conde Dev</div>
       <div class="preloader__bar">
         <div class="preloader__fill"></div>
       </div>
@@ -61,7 +63,8 @@
     <div class="container">
       <div class="navbar__inner">
         <a href="#hero" class="navbar__logo" id="nav-logo" aria-label="Voltar ao topo">
-          JVC<span class="logo-dot">.</span>
+          <img src="src/assets/icons/brand/logo.png" alt="Logo Conde Dev" class="navbar__logo-img" width="36" height="36" />
+          <span>Conde Dev</span>
         </a>
 
         <ul class="navbar__links" role="list">
@@ -137,17 +140,18 @@
               <div class="hero__photo-ring"></div>
               <div class="hero__photo-ring hero__photo-ring--2"></div>
               <img
-                src="src/image/foto formatura.jpg"
+                src="src/image/foto-perfil.jpg"
                 alt="Foto de João Victor Conde"
                 class="hero__photo"
                 id="hero-photo"
-                width="320"
-                height="320"
+                width="360"
+                height="360"
                 loading="eager"
               />
             </div>
 
             <div class="hero__float-card hero__float-card--1" aria-hidden="true">
+              <svg class="hero__float-suit hero__float-suit--spade" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C9.2 6.2 4 9.8 4 14a4.2 4.2 0 0 0 7.1 3c-.2 1.8-.9 3.3-2.6 4.5h7c-1.7-1.2-2.4-2.7-2.6-4.5a4.2 4.2 0 0 0 7.1-3C20 9.8 14.8 6.2 12 2Z"/></svg>
               <div>
                 <p class="float-card-label">Full Stack</p>
                 <p class="float-card-sub">Developer</p>
@@ -155,9 +159,26 @@
             </div>
 
             <div class="hero__float-card hero__float-card--2" aria-hidden="true">
+              <svg class="hero__float-suit hero__float-suit--diamond" width="12" height="16" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0 Q6.2 4.2 10 7 Q6.2 9.8 5 14 Q3.8 9.8 0 7 Q3.8 4.2 5 0 Z"/></svg>
               <div>
                 <p class="float-card-label">Solutions Architect</p>
                 <p class="float-card-sub">Aspirant</p>
+              </div>
+            </div>
+
+            <div class="hero__float-card hero__float-card--3" aria-hidden="true">
+              <svg class="hero__float-suit hero__float-suit--club" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a3.7 3.7 0 0 0-3.3 5.3 3.9 3.9 0 1 0 1.9 7.2c-.3 1.9-1 3.7-2.6 5.5h8c-1.6-1.8-2.3-3.6-2.6-5.5a3.9 3.9 0 1 0 1.9-7.2A3.7 3.7 0 0 0 12 2.5Z"/></svg>
+              <div>
+                <p class="float-card-label">Gestão de Projetos</p>
+                <p class="float-card-sub">Project Management</p>
+              </div>
+            </div>
+
+            <div class="hero__float-card hero__float-card--4" aria-hidden="true">
+              <svg class="hero__float-suit hero__float-suit--heart" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2C12 21.2 3.5 15.6 3.5 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.5 2.9c0 6.4-8.5 12-8.5 12Z"/></svg>
+              <div>
+                <p class="float-card-label">Cloud</p>
+                <p class="float-card-sub">Computing</p>
               </div>
             </div>
           </div>
@@ -177,7 +198,7 @@
     <section id="about" class="section about" aria-label="Sobre mim">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// sobre mim</span>
+          <span class="section-tag"><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path fill="#FF3B4E" d="M5 0 Q6.2 4.2 10 7 Q6.2 9.8 5 14 Q3.8 9.8 0 7 Q3.8 4.2 5 0 Z"/></svg>sobre mim</span>
           <h2 class="section-title">Quem sou eu</h2>
         </div>
 
@@ -208,14 +229,17 @@
 
           <div class="about__stats reveal-right stagger-children">
             <div class="stat-card">
+              <img class="stat-suit-card" src="src/assets/icons/suits/cards/ace-diamonds.png" alt="" width="44" height="44" aria-hidden="true" />
               <span class="stat-number">1+</span>
               <span class="stat-label">Ano de experiência</span>
             </div>
             <div class="stat-card">
+              <img class="stat-suit-card" src="src/assets/icons/suits/cards/ace-spades.png" alt="" width="44" height="44" aria-hidden="true" />
               <span class="stat-number">7+</span>
               <span class="stat-label">Tecnologias</span>
             </div>
             <div class="stat-card">
+              <img class="stat-suit-card" src="src/assets/icons/suits/cards/ace-clubs.png" alt="" width="44" height="44" aria-hidden="true" />
               <span class="stat-number">3</span>
               <span class="stat-label">Áreas de foco</span>
             </div>
@@ -237,7 +261,7 @@
     <section id="experience" class="section experience" aria-label="Experiência profissional">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// experiência</span>
+          <span class="section-tag"><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path fill="#FF3B4E" d="M5 0 Q6.2 4.2 10 7 Q6.2 9.8 5 14 Q3.8 9.8 0 7 Q3.8 4.2 5 0 Z"/></svg>experiência</span>
           <h2 class="section-title">Trajetória</h2>
           <p class="section-subtitle">Experiências profissionais, cursos e palestras que moldaram minha jornada.</p>
         </div>
@@ -326,7 +350,7 @@
     <section id="certifications" class="section certifications" aria-label="Certificações">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// certificações</span>
+          <span class="section-tag"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4D8DFF" d="M12 2.5a3.7 3.7 0 0 0-3.3 5.3 3.9 3.9 0 1 0 1.9 7.2c-.3 1.9-1 3.7-2.6 5.5h8c-1.6-1.8-2.3-3.6-2.6-5.5a3.9 3.9 0 1 0 1.9-7.2A3.7 3.7 0 0 0 12 2.5Z"/></svg>certificações</span>
           <h2 class="section-title">Certificados</h2>
           <p class="section-subtitle">Cursos e certificações — em andamento e concluídos.</p>
         </div>
@@ -469,7 +493,7 @@
     <section id="education" class="section education" aria-label="Formação acadêmica">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// formação</span>
+          <span class="section-tag"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4D8DFF" d="M12 2.5a3.7 3.7 0 0 0-3.3 5.3 3.9 3.9 0 1 0 1.9 7.2c-.3 1.9-1 3.7-2.6 5.5h8c-1.6-1.8-2.3-3.6-2.6-5.5a3.9 3.9 0 1 0 1.9-7.2A3.7 3.7 0 0 0 12 2.5Z"/></svg>formação</span>
           <h2 class="section-title">Formação Acadêmica</h2>
         </div>
 
@@ -510,7 +534,7 @@
     <section id="skills" class="section skills" aria-label="Habilidades">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// habilidades</span>
+          <span class="section-tag"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4D8DFF" d="M12 2C9.2 6.2 4 9.8 4 14a4.2 4.2 0 0 0 7.1 3c-.2 1.8-.9 3.3-2.6 4.5h7c-1.7-1.2-2.4-2.7-2.6-4.5a4.2 4.2 0 0 0 7.1-3C20 9.8 14.8 6.2 12 2Z"/></svg>habilidades</span>
           <h2 class="section-title">Minha Stack</h2>
         </div>
 
@@ -518,7 +542,7 @@
 
           <!-- Frontend -->
           <div class="skills__category reveal-up">
-            <h3 class="skills__category-title">Frontend</h3>
+            <h3 class="skills__category-title"><img class="skills__brand-icon" src="src/assets/icons/brand/tag-ouros.svg" alt="" width="24" height="24" aria-hidden="true" />Frontend</h3>
             <div class="skills__grid stagger-children">
               <div class="skill-item">
                 <img class="skill-icon" src="src/assets/icons/tech/HTML5.svg" alt="HTML5" />
@@ -549,7 +573,7 @@
 
           <!-- Backend -->
           <div class="skills__category reveal-up">
-            <h3 class="skills__category-title">Backend</h3>
+            <h3 class="skills__category-title"><img class="skills__brand-icon" src="src/assets/icons/brand/terminal.svg" alt="" width="24" height="24" aria-hidden="true" />Backend</h3>
             <div class="skills__grid stagger-children">
               <div class="skill-item">
                 <img class="skill-icon" src="src/assets/icons/tech/Node.js.svg" alt="Node.js" />
@@ -572,7 +596,7 @@
 
           <!-- Database -->
           <div class="skills__category reveal-up">
-            <h3 class="skills__category-title">Banco de Dados</h3>
+            <h3 class="skills__category-title"><svg class="skills__suit" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C9.2 6.2 4 9.8 4 14a4.2 4.2 0 0 0 7.1 3c-.2 1.8-.9 3.3-2.6 4.5h7c-1.7-1.2-2.4-2.7-2.6-4.5a4.2 4.2 0 0 0 7.1-3C20 9.8 14.8 6.2 12 2Z"/></svg>Banco de Dados</h3>
             <div class="skills__grid stagger-children">
               <div class="skill-item">
                 <img class="skill-icon" src="src/assets/icons/tech/PostgresSQL.svg" alt="PostgreSQL" />
@@ -583,7 +607,7 @@
 
           <!-- DevOps & Ferramentas -->
           <div class="skills__category reveal-up">
-            <h3 class="skills__category-title">DevOps &amp; Ferramentas</h3>
+            <h3 class="skills__category-title"><svg class="skills__suit" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C9.2 6.2 4 9.8 4 14a4.2 4.2 0 0 0 7.1 3c-.2 1.8-.9 3.3-2.6 4.5h7c-1.7-1.2-2.4-2.7-2.6-4.5a4.2 4.2 0 0 0 7.1-3C20 9.8 14.8 6.2 12 2Z"/></svg>DevOps &amp; Ferramentas</h3>
             <div class="skills__grid stagger-children">
               <div class="skill-item">
                 <img class="skill-icon" src="src/assets/icons/tech/Docker.svg" alt="Docker" />
@@ -606,7 +630,7 @@
     <section id="contact" class="section contact" aria-label="Contato">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// contato</span>
+          <span class="section-tag"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF3B4E" d="M12 21.2C12 21.2 3.5 15.6 3.5 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.5 2.9c0 6.4-8.5 12-8.5 12Z"/></svg>contato</span>
           <h2 class="section-title">Me chama pra bater um papo</h2>
         </div>
 
@@ -615,9 +639,12 @@
           <!-- Left: Info -->
           <div class="contact__info reveal-left">
             <div>
-              <h3 class="contact__title">
-                Tem um projeto<br />em mente? <span>Me chama.</span>
-              </h3>
+              <div class="contact__header">
+                <img class="contact__suit-badge" src="src/assets/icons/suits/cards/ace-hearts.png" alt="" width="52" height="52" aria-hidden="true" />
+                <h3 class="contact__title">
+                  Tem um projeto<br />em mente? <span>Me chama.</span>
+                </h3>
+              </div>
               <p class="contact__subtitle">
                 Estou aberto a novas oportunidades, projetos freelance e colaborações.
                 Respondo sempre que possível!
@@ -626,7 +653,9 @@
 
             <div class="contact__links">
               <a href="https://github.com/condehub/" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-github">
-                <span class="contact-link__icon">🐙</span>
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </span>
                 <div>
                   <p class="contact-link__label">GitHub</p>
                   <p class="contact-link__value">github.com/condehub</p>
@@ -635,7 +664,9 @@
               </a>
 
               <a href="https://linkedin.com/in/jvconde" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-linkedin">
-                <span class="contact-link__icon">💼</span>
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </span>
                 <div>
                   <p class="contact-link__label">LinkedIn</p>
                   <p class="contact-link__value">linkedin.com/in/jvconde</p>
@@ -643,8 +674,21 @@
                 <span class="contact-link__arrow">→</span>
               </a>
 
+              <a href="https://www.instagram.com/conde_dev/" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-instagram">
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg>
+                </span>
+                <div>
+                  <p class="contact-link__label">Instagram</p>
+                  <p class="contact-link__value">@conde_dev</p>
+                </div>
+                <span class="contact-link__arrow">→</span>
+              </a>
+
               <a href="mailto:joao.vbconde@gmail.com" class="contact-link" id="contact-email">
-                <span class="contact-link__icon">✉️</span>
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </span>
                 <div>
                   <p class="contact-link__label">E-mail</p>
                   <p class="contact-link__value">joao.vbconde@gmail.com</p>
@@ -656,6 +700,15 @@
 
           <!-- Right: Form -->
           <div class="contact__form-wrapper reveal-right">
+            <div class="contact__terminal-bar" aria-hidden="true">
+              <div class="contact__terminal-left">
+                <span class="contact__terminal-dot contact__terminal-dot--red"></span>
+                <span class="contact__terminal-dot"></span>
+                <span class="contact__terminal-dot"></span>
+                <span class="contact__terminal-path">~/contact.sh</span>
+              </div>
+              <img class="contact__terminal-icon" src="src/assets/icons/brand/terminal.svg" alt="" width="24" height="24" />
+            </div>
             <form class="contact__form" id="contact-form" novalidate>
               <div class="form-group">
                 <label class="form-label" for="form-name">Nome</label>
@@ -686,10 +739,21 @@
   <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer__inner">
-        <span class="footer__logo">JVC.</span>
-        <p class="footer__copy">
-          &copy; <span id="footer-year"></span> João Victor Conde · Feito com ☕ e 💙
-        </p>
+        <div class="footer__brand">
+          <img src="src/assets/icons/brand/logo.png" alt="Logo Conde Dev" class="footer__logo-img" width="32" height="32" />
+          <span class="footer__logo">Conde Dev</span>
+        </div>
+        <div class="footer__center">
+          <p class="footer__copy">
+            &copy; <span id="footer-year"></span> João Victor Conde · Conde Dev
+          </p>
+          <div class="footer__suits" aria-hidden="true">
+            <svg class="footer__suit footer__suit--spade" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C9.2 6.2 4 9.8 4 14a4.2 4.2 0 0 0 7.1 3c-.2 1.8-.9 3.3-2.6 4.5h7c-1.7-1.2-2.4-2.7-2.6-4.5a4.2 4.2 0 0 0 7.1-3C20 9.8 14.8 6.2 12 2Z"/></svg>
+            <svg class="footer__suit footer__suit--heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.2C12 21.2 3.5 15.6 3.5 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.5 2.9c0 6.4-8.5 12-8.5 12Z"/></svg>
+            <svg class="footer__suit footer__suit--club" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a3.7 3.7 0 0 0-3.3 5.3 3.9 3.9 0 1 0 1.9 7.2c-.3 1.9-1 3.7-2.6 5.5h8c-1.6-1.8-2.3-3.6-2.6-5.5a3.9 3.9 0 1 0 1.9-7.2A3.7 3.7 0 0 0 12 2.5Z"/></svg>
+            <svg class="footer__suit footer__suit--diamond" viewBox="0 0 10 14"><path fill="currentColor" d="M5 0 Q6.2 4.2 10 7 Q6.2 9.8 5 14 Q3.8 9.8 0 7 Q3.8 4.2 5 0 Z"/></svg>
+          </div>
+        </div>
         <button class="footer__back-to-top" id="back-to-top" aria-label="Voltar ao topo">
           Voltar ao topo
         </button>

@@ -20,7 +20,7 @@
   top: 6px;
   bottom: 6px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--secondary), transparent);
+  background: linear-gradient(to bottom, var(--crimson), var(--border));
   border-radius: var(--radius-full);
 }
 
@@ -34,35 +34,34 @@
   margin-bottom: 0;
 }
 
-/* Dot */
+/* Diamond marker (Ouros) */
 .timeline-entry::before {
   content: '';
   position: absolute;
   left: calc(-1 * var(--space-10) + 4px);
-  top: 8px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gradient-primary);
+  top: 9px;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--crimson);
   border: 2px solid var(--bg);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3), var(--shadow-glow);
+  box-shadow: 0 0 0 3px var(--crimson-soft), var(--shadow-crimson);
   z-index: 1;
 }
 
 /* Card */
 .timeline-card {
   padding: var(--space-6) var(--space-8);
-  background: rgba(15, 26, 46, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-card);
   transition: all var(--transition-base);
 }
 
 .timeline-card:hover {
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-glow);
+  box-shadow: var(--shadow-md);
   transform: translateX(4px);
 }
 
@@ -115,7 +114,7 @@
   font-size: var(--text-xs);
   color: var(--muted);
   padding: var(--space-1) var(--space-3);
-  background: var(--surface);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   white-space: nowrap;
@@ -126,7 +125,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--crimson);
   animation: glowPulse 2s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -186,7 +185,7 @@
   top: 10px;
   bottom: 10px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--secondary), var(--border));
+  background: linear-gradient(to bottom, var(--crimson), var(--border));
   border-radius: var(--radius-full);
 }
 
@@ -198,19 +197,20 @@
   content: '';
   position: absolute;
   left: calc(-1 * var(--space-6));
-  top: 6px;
+  top: 7px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: 2px;
+  transform: rotate(45deg);
   background: var(--surface);
-  border: 2px solid var(--border-hover);
+  border: 2px solid var(--border-strong);
   z-index: 1;
 }
 
 .timeline-role-item--current::before {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25), var(--shadow-glow);
+  background: var(--crimson);
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px var(--crimson-soft), var(--shadow-crimson);
 }
 
 .timeline-role-header {

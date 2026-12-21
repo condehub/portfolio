@@ -23,6 +23,22 @@
   gap: var(--space-3);
 }
 
+.skills__brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.skills__suit {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
 .skills__category-title::after {
   content: '';
   flex: 1;
@@ -42,10 +58,9 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-6);
-  background: rgba(15, 26, 46, 0.6);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(8px);
+  border-radius: var(--radius-btn);
   cursor: default;
   transition: all var(--transition-base);
 }
@@ -53,8 +68,8 @@
 .skill-item:hover {
   border-color: var(--border-hover);
   transform: translateY(-3px);
-  box-shadow: var(--shadow-glow);
-  background: rgba(15, 26, 46, 0.9);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-hover);
 }
 
 /* Skill icon */

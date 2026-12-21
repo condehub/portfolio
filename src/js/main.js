@@ -4,7 +4,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initPreloader();
-  initCursor();
   initNav();
   initTypewriter();
   initCanvas();
@@ -22,49 +21,7 @@ function initPreloader() {
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
   window.addEventListener('load', () => {
-    setTimeout(() => preloader.classList.add('hidden'), 1600);
-  });
-}
-
-/* ══════════════════════════════════════════
-   CUSTOM CURSOR
-══════════════════════════════════════════ */
-function initCursor() {
-  const cursor = document.getElementById('cursor');
-  const follower = document.getElementById('cursor-follower');
-  if (!cursor || !follower) return;
-
-  let mouseX = 0, mouseY = 0;
-  let followerX = 0, followerY = 0;
-
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top  = mouseY + 'px';
-  });
-
-  // Smooth follower
-  function animateFollower() {
-    followerX += (mouseX - followerX) * 0.12;
-    followerY += (mouseY - followerY) * 0.12;
-    follower.style.left = followerX + 'px';
-    follower.style.top  = followerY + 'px';
-    requestAnimationFrame(animateFollower);
-  }
-  animateFollower();
-
-  // Hover effect on interactive elements
-  const hoverEls = document.querySelectorAll('a, button, .skill-item, .contact-link, .cert-card--expandable');
-  hoverEls.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.classList.add('hovering');
-      follower.classList.add('hovering');
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.classList.remove('hovering');
-      follower.classList.remove('hovering');
-    });
+    setTimeout(() => preloader.classList.add('hidden'), 1350);
   });
 }
 
@@ -142,12 +99,14 @@ function initTypewriter() {
     'Gestão de Projetos',
     'Solutions Architect Aspirant',
     'React & TypeScript',
-    'Node.js & Java',
+    'Node.js & PHP',
   ];
 
+  const roleWrap = el.closest('.hero__role');
   let roleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
+  let isCrimson = false;
   const TYPING_SPEED   = 80;
   const DELETING_SPEED = 40;
   const PAUSE_AFTER    = 1800;
@@ -169,6 +128,8 @@ function initTypewriter() {
       if (charIndex === 0) {
         isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
+        isCrimson = !isCrimson;
+        if (roleWrap) roleWrap.classList.toggle('hero__role--crimson', isCrimson);
       }
     }
 
@@ -176,7 +137,7 @@ function initTypewriter() {
   }
 
   // Start after preloader
-  setTimeout(type, 2000);
+  setTimeout(type, 1550);
 }
 
 /* ══════════════════════════════════════════
@@ -186,11 +147,11 @@ function initCanvas() {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let width, height, dots;
   const DOT_SPACING = 36;
   const DOT_RADIUS  = 1.2;
-  const DOT_COLOR   = 'rgba(59, 130, 246, 0.25)';
   const GLOW_RADIUS = 120;
 
   let mouse = { x: -9999, y: -9999 };
@@ -199,6 +160,7 @@ function initCanvas() {
     width  = canvas.width  = canvas.offsetWidth;
     height = canvas.height = canvas.offsetHeight;
     buildDots();
+    if (reduceMotion) drawFrame();
   }
 
   function buildDots() {
@@ -210,41 +172,46 @@ function initCanvas() {
     }
   }
 
-  canvas.addEventListener('mousemove', e => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-
-  canvas.addEventListener('mouseleave', () => {
-    mouse.x = -9999;
-    mouse.y = -9999;
-  });
-
-  function draw() {
+  function drawFrame() {
     ctx.clearRect(0, 0, width, height);
 
     dots.forEach(dot => {
       const dx   = mouse.x - dot.x;
       const dy   = mouse.y - dot.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const influence = Math.max(0, 1 - dist / GLOW_RADIUS);
+      const influence = reduceMotion ? 0 : Math.max(0, 1 - dist / GLOW_RADIUS);
 
-      const alpha  = 0.2 + influence * 0.7;
-      const radius = DOT_RADIUS + influence * 2;
+      const alpha  = 0.18 + influence * 0.6;
+      const radius = DOT_RADIUS + influence * 1.8;
 
       ctx.beginPath();
       ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(59, 130, 246, ${alpha})`;
+      ctx.fillStyle = `rgba(77, 141, 255, ${alpha})`;
       ctx.fill();
     });
+  }
 
-    requestAnimationFrame(draw);
+  function loop() {
+    drawFrame();
+    requestAnimationFrame(loop);
+  }
+
+  if (!reduceMotion) {
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
   }
 
   window.addEventListener('resize', resize, { passive: true });
   resize();
-  draw();
+  if (!reduceMotion) loop();
 }
 
 /* ══════════════════════════════════════════
@@ -322,7 +289,7 @@ function initContact() {
 function setFeedback(el, msg, type) {
   if (!el) return;
   el.textContent = msg;
-  const colors = { success: 'var(--accent)', error: '#ef4444', warn: '#f59e0b' };
+  const colors = { success: 'var(--accent)', error: 'var(--crimson)', warn: '#f59e0b' };
   el.style.color = colors[type] || 'var(--muted)';
   setTimeout(() => { el.textContent = ''; }, 5000);
 }

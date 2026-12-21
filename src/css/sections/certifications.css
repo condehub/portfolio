@@ -17,18 +17,16 @@
   gap: var(--space-4);
   align-items: flex-start;
   padding: var(--space-6);
-  background: rgba(15, 26, 46, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-card);
   transition: all var(--transition-base);
 }
 
 .cert-card:hover {
   border-color: var(--border-hover);
   transform: translateY(-4px);
-  box-shadow: var(--shadow-card), var(--shadow-glow);
+  box-shadow: var(--shadow-md);
 }
 
 .cert-card__icon {
@@ -140,13 +138,16 @@
   align-items: center;
   gap: 4px;
   font-size: var(--text-xs);
-  color: var(--accent);
+  color: var(--accent-link);
   font-family: var(--font-mono);
   margin-top: var(--space-2);
-  transition: gap var(--transition-fast);
+  transition: gap var(--transition-fast), color var(--transition-fast);
 }
 
-.cert-card__link:hover { gap: var(--space-2); }
+.cert-card__link:hover {
+  gap: var(--space-2);
+  color: var(--highlight);
+}
 
 /* Expandable grouped card (dropdown + vertical timeline) */
 .cert-card--expandable {
@@ -200,7 +201,7 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  background: var(--accent-soft);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -213,7 +214,7 @@
 .cert-card--expandable:hover .cert-card__toggle,
 .cert-card--expandable.is-open .cert-card__toggle {
   border-color: var(--accent);
-  background: rgba(96, 165, 250, 0.22);
+  background: var(--accent-soft);
 }
 
 .cert-card__chevron {
@@ -239,7 +240,7 @@
   top: 10px;
   bottom: 12px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--secondary), var(--border));
+  background: linear-gradient(to bottom, var(--crimson), var(--border));
   border-radius: var(--radius-full);
   opacity: 0;
   transform: scaleY(0);
@@ -263,19 +264,20 @@
   content: '';
   position: absolute;
   left: calc(-1 * var(--space-5));
-  top: 5px;
+  top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: 2px;
+  transform: rotate(45deg);
   background: var(--surface);
-  border: 2px solid var(--border-hover);
+  border: 2px solid var(--border-strong);
   z-index: 1;
 }
 
 .cert-timeline__item--current::before {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25), var(--shadow-glow);
+  background: var(--crimson);
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px var(--crimson-soft), var(--shadow-crimson);
 }
 
 /* Collapsible history (0fr -> 1fr with negative-margin gutter so dots are never clipped) */

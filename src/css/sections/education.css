@@ -19,29 +19,27 @@
   gap: var(--space-5);
   align-items: start;
   padding: var(--space-6) var(--space-8);
-  background: rgba(15, 26, 46, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-card);
   transition: all var(--transition-base);
 }
 
 .edu-card:hover {
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-card), var(--shadow-glow);
+  box-shadow: var(--shadow-md);
   transform: translateX(4px);
 }
 
 .edu-card__icon {
   width: 52px;
   height: 52px;
-  border-radius: var(--radius-lg);
+  border-radius: 12px;
   background: #ffffff;
   object-fit: contain;
   padding: 8px;
   flex-shrink: 0;
-  box-shadow: var(--shadow-glow);
+  box-shadow: none;
 }
 
 .edu-card__body {
@@ -79,7 +77,7 @@
   font-size: var(--text-xs);
   color: var(--muted);
   padding: var(--space-1) var(--space-3);
-  background: var(--surface);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   white-space: nowrap;
@@ -96,9 +94,9 @@
 }
 
 .edu-card__status--active {
-  background: rgba(59, 130, 246, 0.15);
+  background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid var(--border-hover);
 }
 
 .edu-card__status--active::before {
@@ -111,9 +109,9 @@
 }
 
 .edu-card__status--done {
-  background: rgba(148, 163, 184, 0.1);
+  background: var(--bg-alt);
   color: var(--muted);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid var(--border);
 }
 
 .edu-card__desc {

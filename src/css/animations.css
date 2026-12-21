@@ -41,20 +41,34 @@
 
 /* ── Glow Pulse ── */
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.3); }
-  50%       { box-shadow: 0 0 50px rgba(59, 130, 246, 0.6), 0 0 80px rgba(96, 165, 250, 0.2); }
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 59, 78, 0.3); }
+  50%       { box-shadow: 0 0 24px rgba(255, 59, 78, 0.65), 0 0 40px rgba(255, 59, 78, 0.2); }
 }
 
 @keyframes glowRing {
   0%, 100% {
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5),
-                0 0 0 8px rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 0 2px rgba(77, 141, 255, 0.35),
+                0 0 0 8px rgba(77, 141, 255, 0.12);
   }
   50% {
-    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.8),
-                0 0 0 12px rgba(59, 130, 246, 0.25),
-                0 0 40px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 0 2px rgba(77, 141, 255, 0.55),
+                0 0 0 10px rgba(77, 141, 255, 0.18),
+                0 0 32px rgba(43, 100, 255, 0.2);
   }
+}
+
+/* ── Preloader suits reveal ── */
+@keyframes suitReveal {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.7); }
+  60%  { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Preloader fanned Ace cards reveal ── */
+@keyframes cardFanReveal {
+  0%   { opacity: 0; transform: translateY(18px) scale(0.75) rotate(0deg); }
+  65%  { opacity: 1; transform: translateY(calc(var(--fan-y, 0px) - 3px)) scale(1.04) rotate(var(--fan-rot, 0deg)); }
+  100% { opacity: 1; transform: translateY(var(--fan-y, 0px)) scale(1) rotate(var(--fan-rot, 0deg)); }
 }
 
 /* ── Typewriter Cursor ── */
