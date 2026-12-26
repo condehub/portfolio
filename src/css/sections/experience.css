@@ -50,6 +50,12 @@
   z-index: 1;
 }
 
+.timeline-entry--past::before {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
 /* Card */
 .timeline-card {
   padding: var(--space-6) var(--space-8);
@@ -86,6 +92,17 @@
   object-fit: contain;
   flex-shrink: 0;
   border-radius: var(--radius-sm);
+}
+
+.timeline-company-logo--round {
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.timeline-company-logo--plate {
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 8px;
 }
 
 .timeline-company {
@@ -134,6 +151,34 @@
   font-size: var(--text-base);
   color: var(--text-secondary);
   line-height: 1.7;
+}
+
+.timeline-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.timeline-bullets li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.timeline-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--accent);
 }
 
 .timeline-tags {

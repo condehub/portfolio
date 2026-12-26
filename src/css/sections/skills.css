@@ -86,6 +86,25 @@
   color: var(--text);
 }
 
+.skill-item--concept {
+  padding: var(--space-3) var(--space-5);
+  gap: var(--space-3);
+}
+
+.skill-item--concept::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.skill-item--concept-crimson::before {
+  background: var(--crimson);
+}
+
 @media (max-width: 480px) {
   .skills__grid { gap: var(--space-3); }
   .skill-item { padding: var(--space-3) var(--space-4); }
